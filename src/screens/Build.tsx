@@ -169,43 +169,47 @@ export default function Build() {
           accessory
         />
 
-        {mode === 'separates' ? (
-          <>
+        <div className="build-garment-wrap" style={{ flex: mode === 'separates' ? 3.2 : 1.6 }}>
+          {mode === 'separates' ? (
+            <>
+              <Band
+                ref={topBandRef}
+                items={tops}
+                onIndexChange={setTopIndex}
+                emptyLabel="No tops yet — add some in Closet"
+                matchWidth={topWidth}
+              />
+              <Band
+                items={bottoms}
+                onIndexChange={setBottomIndex}
+                emptyLabel="No bottoms yet — add some in Closet"
+                matchWidth={bottomWidth}
+              />
+            </>
+          ) : (
             <Band
-              ref={topBandRef}
-              items={tops}
-              onIndexChange={setTopIndex}
-              emptyLabel="No tops yet — add some in Closet"
-              matchWidth={topWidth}
+              items={dresses}
+              onIndexChange={setDressIndex}
+              emptyLabel="No dresses yet — add some in Closet"
             />
+          )}
+
+          <div className="build-bag-slot">
             <Band
-              items={bottoms}
-              onIndexChange={setBottomIndex}
-              emptyLabel="No bottoms yet — add some in Closet"
-              matchWidth={bottomWidth}
+              items={bagsWithNone}
+              onIndexChange={setBagIndex}
+              emptyLabel="No bags yet"
+              noneLabel="No bag"
+              accessory
             />
-          </>
-        ) : (
-          <Band
-            items={dresses}
-            onIndexChange={setDressIndex}
-            emptyLabel="No dresses yet — add some in Closet"
-          />
-        )}
+          </div>
+        </div>
 
         <Band
           items={shoesWithNone}
           onIndexChange={setShoesIndex}
           emptyLabel="No shoes yet"
           noneLabel="No shoes"
-          accessory
-        />
-
-        <Band
-          items={bagsWithNone}
-          onIndexChange={setBagIndex}
-          emptyLabel="No bags yet"
-          noneLabel="No bag"
           accessory
         />
       </div>

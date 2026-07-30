@@ -648,6 +648,32 @@ img {
   flex: 0.8;
 }
 
+/* Top+bottom (or dress) share this wrap so the bag can float over the seam
+   between them — vertically centered means it sits half over the top band,
+   half over the bottom band, instead of taking its own full-width row. */
+.build-garment-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 0;
+}
+
+.build-bag-slot {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 34%;
+  height: 36%;
+  z-index: 2;
+}
+
+.build-bag-slot .band {
+  width: 100%;
+  height: 100%;
+}
+
 .band-viewport {
   width: 100%;
   height: 100%;
