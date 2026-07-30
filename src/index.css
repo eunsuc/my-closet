@@ -626,7 +626,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding: 12px;
+  padding: 8px;
   min-height: 0;
 }
 
@@ -664,8 +664,8 @@ img {
   top: 50%;
   right: 6px;
   transform: translateY(-50%);
-  width: 34%;
-  height: 36%;
+  width: 40%;
+  height: 42%;
   z-index: 2;
 }
 
@@ -710,8 +710,8 @@ img {
 }
 
 .band img {
-  max-width: 85%;
-  max-height: 85%;
+  max-width: 94%;
+  max-height: 94%;
   object-fit: contain;
   pointer-events: none;
 }

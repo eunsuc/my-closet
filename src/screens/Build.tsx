@@ -8,7 +8,7 @@ import type { Item } from '../types'
 type Mode = 'separates' | 'dress'
 
 const BOTTOM_TO_TOP_RATIO = 1.5
-const MAX_TOP_WIDTH = 0.5
+const MAX_TOP_WIDTH = 0.6
 const MIN_TOP_WIDTH = 0.12
 
 function withNone(items: Item[]): (Item | null)[] {
@@ -36,7 +36,6 @@ function useImageAspect(item: Item | undefined): number | null {
 
 export default function Build() {
   const [mode, setMode] = useState<Mode>('separates')
-  const [hatIndex, setHatIndex] = useState(0)
   const [topIndex, setTopIndex] = useState(0)
   const [bottomIndex, setBottomIndex] = useState(0)
   const [dressIndex, setDressIndex] = useState(0)
@@ -46,7 +45,6 @@ export default function Build() {
   const [pairedBandSize, setPairedBandSize] = useState<{ w: number; h: number } | null>(null)
   const topBandRef = useRef<HTMLDivElement>(null)
 
-  const hats = useLiveQuery(() => db.items.where('category').equals('hat').toArray()) ?? []
   const tops = useLiveQuery(() => db.items.where('category').equals('top').toArray()) ?? []
   const bottoms = useLiveQuery(() => db.items.where('category').equals('bottom').toArray()) ?? []
   const dresses = useLiveQuery(() => db.items.where('category').equals('dress').toArray()) ?? []
@@ -60,11 +58,9 @@ export default function Build() {
     return () => clearTimeout(t)
   }, [toast])
 
-  const hatsWithNone = withNone(hats)
   const shoesWithNone = withNone(shoes)
   const bagsWithNone = withNone(bags)
 
-  const currentHat = hatsWithNone.length ? hatsWithNone[hatIndex % hatsWithNone.length] : undefined
   const currentTop = tops.length ? tops[topIndex % tops.length] : undefined
   const currentBottom = bottoms.length ? bottoms[bottomIndex % bottoms.length] : undefined
   const currentDress = dresses.length ? dresses[dressIndex % dresses.length] : undefined
@@ -83,7 +79,7 @@ export default function Build() {
     const el = topBandRef.current
     if (!el) return
     // ResizeObserver catches every layout change to the band's box — not just
-    // window resizes, but also the flex reflow that happens as hat/shoes/bag
+    // window resizes, but also the flex reflow that happens as shoes/bag
     // data loads in asynchronously and shifts how much height Top/Bottom get.
     // A plain 'resize' listener misses that, so the measurement could go stale.
     const observer = new ResizeObserver((entries) => {
@@ -111,7 +107,6 @@ export default function Build() {
   const bottomWidth = topWidth * BOTTOM_TO_TOP_RATIO
 
   const candidate = {
-    hatId: currentHat?.id,
     topId: mode === 'separates' ? currentTop?.id : undefined,
     bottomId: mode === 'separates' ? currentBottom?.id : undefined,
     dressId: mode === 'dress' ? currentDress?.id : undefined,
@@ -126,7 +121,6 @@ export default function Build() {
     isComplete &&
     outfits.some(
       (o) =>
-        o.hatId === candidate.hatId &&
         o.topId === candidate.topId &&
         o.bottomId === candidate.bottomId &&
         o.dressId === candidate.dressId &&
@@ -161,14 +155,6 @@ export default function Build() {
       </div>
 
       <div className="build-stage">
-        <Band
-          items={hatsWithNone}
-          onIndexChange={setHatIndex}
-          emptyLabel="No hats yet"
-          noneLabel="No hat"
-          accessory
-        />
-
         <div className="build-garment-wrap" style={{ flex: mode === 'separates' ? 3.2 : 1.6 }}>
           {mode === 'separates' ? (
             <>
